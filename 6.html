@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Пульс, астрокараоке, макет 6</title><link rel="icon" href="img/znachok.svg">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="obshee.css?v=12">
+<style>
+:root{--fon:#0f2a6e;--t:#fdf6e3;--a:#ffd23f;--a2:#ffe07a;--na:#10204f;--lin:#6f86c4;--pole:#0b2058;--sh:dark;--osh:#ffc2b0;--z:#ffd23f;--kr:#9db0e0;--gz:#ffd23f}
+#telo #afisha,#telo #nelzya,#telo #bron{background:#0a1d50}#telo #bron{--pole:#122f78}
+.ek{position:relative}
+.tx{display:flex;align-items:flex-end;gap:3vw;padding:0 4.4vw}
+.tx h1{width:min(300px,34svh);margin-bottom:-2.2vh}.tx p{flex:1;font:400 clamp(26px,2.6vw,42px)/1.1 'Oranienbaum',serif}.tx .kn{flex:none}
+.pl{overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:none;touch-action:pan-x pan-y}.pl.td{cursor:grabbing;user-select:none}
+.vn{position:relative;--g:clamp(6.6px,.98svh,10px);width:calc(var(--g)*366);height:calc(100svh - 128px - min(172px,20svh));min-height:430px}
+.vn>svg{position:absolute;left:0;top:calc(var(--g)*-3);width:calc(var(--g)*366);height:calc(var(--g)*52);overflow:visible}
+.vn .ln{fill:none;stroke:#fdf6e3;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}.vn .ek2{stroke:#ffd23f;stroke-width:1.5;stroke-dasharray:2 7;vector-effect:non-scaling-stroke}
+.vn g:hover .ln,.vn g.akt .ln{stroke:#ffd23f;stroke-width:3.5}.vn g{cursor:pointer}.vn text{font:400 3px 'Oranienbaum',serif;fill:#fdf6e3;text-anchor:middle}.vn g.akt text{fill:#ffd23f}
+.vn button{position:absolute;bottom:0;transform:translateX(-50%);width:calc(var(--g)*17);height:calc(100% - var(--g)*49 - 4px);padding:0;border:0;overflow:hidden;background:#0a1d50}.vn button img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .5s}.vn button:hover img{transform:scale(1.05)}
+.st{display:flex;gap:8px}.st button{width:54px;height:54px;border:0;border-radius:3px;background:var(--a);color:var(--na);font-size:26px;line-height:1}
+@media(max-width:860px){.tx{display:block;padding:0 20px}.tx h1{width:190px;margin:0}.tx p{margin:2px 0 14px;font-size:28px}.tx .kn{display:block}.vn{--g:6.6px;height:480px;min-height:0;margin-top:6px}.vn text{font-size:3.6px}.st{display:none}}
+</style></head><body data-v="6" data-linii><header id="shapka"></header><main><div class="ek"><div class="tx"><h1 data-slovo></h1><p>Поем по звездам. Листайте небо и найдите свой знак</p><div class="st"><button aria-label="Влево">‹</button><button aria-label="Вправо">›</button></div><a class="kn" href="#bron">Забронировать стол</a></div><div class="pl" tabindex="0" aria-label="Полоса неба с двенадцатью созвездиями"><div class="vn"></div></div></div>
+<div id="telo"></div></main><footer id="podval"></footer><script src="dannye.js?v=12"></script><script src="nebo.js?v=12"></script><script src="obshee.js?v=12"></script>
+<script>
+// Настоящая полоса неба вдоль пути Солнца, звезды видны невооруженным глазом
+const Q=s=>document.querySelector(s),pl=Q('.pl'),vn=Q('.vn'),FT={oven:'p114',telec:'p96',bliznecy:'p80',rak:'p5',lev:'p126',deva:'p112',vesy:'p53',skorpion:'p73',strelec:'p139',kozerog:'p137',vodoley:'p121',ryby:'p136'},
+MS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],nd=s=>{const[d,m]=s.split(' ');return MS.indexOf(m)*100+ +d},
+sez=(()=>{const t=new Date,n=t.getMonth()*100+t.getDate();return Z.find(z=>{const a=nd(z.s),b=nd(z.po);return a<b?n>=a&&n<=b:n>=a||n<=b}).k})();
+// Подписи и снимки раздвинуты, чтобы узкие знаки не слипались
+const por=Object.keys(NEBO.s).sort((a,b)=>NEBO.s[a].c-NEBO.s[b].c),mx={};por.forEach((k,i)=>mx[k]=i?Math.max(NEBO.s[k].c,mx[por[i-1]]+18.4):Math.max(NEBO.s[k].c,10));for(let i=por.length-2,v=Math.min(mx[por[11]],355);i>=-1;i--){mx[por[i+1]]=v;if(i>=0)v=Math.min(mx[por[i]],v-18.4)}
+vn.innerHTML=`<svg viewBox="0 0 366 52"><path class="ek2" d="M0 26H366"/>${NEBO.z.map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="${Math.max(.09,.46-s[2]*.075).toFixed(2)}" fill="#fdf6e3"/>`).join('')}${Z.map(z=>{const n=NEBO.s[z.k];return `<g data-z="${z.k}"${z.k===sez?' class="akt"':''}><rect x="${mx[z.k]-9}" y="4" width="18" height="48" fill="transparent"/>${SOZ[z.k].l.map(l=>`<path class="ln" d="M${l.map(i=>n.p[i].join(' ')).join('L')}"/>`).join('')}${n.p.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===SOZ[z.k].g?.75:.42}" fill="${i===SOZ[z.k].g?'#ffd23f':'#fdf6e3'}"/>`).join('')}<text x="${mx[z.k]}" y="50.6">${z.n}</text></g>`}).join('')}</svg>`+Z.map(z=>`<button data-z="${z.k}" style="left:calc(var(--g)*${mx[z.k]})" aria-label="${z.n}"><img src="img/${FT[z.k]}.webp" alt=""></button>`).join('');
+const k1=()=>parseFloat(getComputedStyle(Q('.vn>svg')).width)/366;pl.scrollLeft=mx[sez]*k1()-pl.clientWidth/2;
+Q('.st').onclick=e=>{const i=[...Q('.st').children].indexOf(e.target.closest('button'));if(i>=0)pl.scrollBy({left:(i?1:-1)*pl.clientWidth*.7,behavior:'smooth'})};
+let x0=null,s0,dv=0;pl.onpointerdown=e=>{if(e.pointerType==='mouse'){x0=e.clientX;s0=pl.scrollLeft;dv=0}};addEventListener('pointermove',e=>{if(x0!==null){dv=Math.max(dv,Math.abs(e.clientX-x0));if(dv>5){pl.classList.add('td');pl.scrollLeft=s0-e.clientX+x0}}});addEventListener('pointerup',()=>{x0=null;pl.classList.remove('td')});pl.addEventListener('click',e=>{if(dv>5){e.stopPropagation();dv=0}},true);
+</script></body></html>

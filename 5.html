@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Пульс, астрокараоке, макет 5</title><link rel="icon" href="img/znachok.svg">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="obshee.css?v=12">
+<style>
+:root{--fon:#a3103a;--t:#fff;--a:#fff;--a2:#ffe3ea;--na:#7c0a2b;--lin:#e0859d;--pole:#8a0c30;--sh:dark;--osh:#ffe08a;--z:#fff;--kr:#f3b6c5;--gz:#ffd76a}
+#telo #znaki,#telo #nelzya,#telo #kuhnya{background:#240510}#telo #znaki .brl{--fon:#240510}
+.ek{position:relative;height:calc(100svh - 128px);min-height:580px;max-height:880px;overflow:hidden}
+.bx{--w:min(74vw,calc((100svh - 165px)*1.55));--m:1;position:absolute;right:6vw;bottom:calc(var(--w)*.105 + 16px);width:var(--w);container-type:inline-size;aspect-ratio:100/48.6}
+.bx>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:.3;overflow:visible}.bx path{stroke-dasharray:1;animation:ris 2s cubic-bezier(.5,0,.2,1)}@keyframes ris{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.bx button{position:absolute;transform:translate(-50%,-50%);padding:0;border:3px solid #fff;border-radius:50%;overflow:hidden;aspect-ratio:1;background:#240510}
+.bx button img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.bx button:hover img{transform:scale(1.08)}
+.tx{position:absolute;z-index:2;left:4.4vw;top:2vh;width:min(30vw,420px)}
+.tx h1{width:100%}.tx p{font:400 clamp(30px,3vw,48px)/1.05 'Oranienbaum',serif;margin:4px 0 18px}
+@media(max-width:860px){.ek{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;padding:0 0 8px}.tx{position:static;width:auto;padding:0 20px;display:contents}.tx h1{width:calc(100% - 130px);margin:0 20px}.tx p{margin:8px 20px 0;order:1;font-size:34px}.tx .kn{order:3;margin:22px 20px 0}.bx{--w:80vw;--m:1.36;order:2;position:relative;right:auto;bottom:auto;margin:13vw auto 14vw}.bx>svg{stroke-width:.6}.bx button{border-width:2px}}
+@media(min-width:600px) and (max-width:860px){.tx h1{width:44%}.bx{margin:8vw auto 10vw}}
+</style></head><body data-v="5" data-linii><header id="shapka"></header><main><div class="ek"><div class="tx"><h1 data-slovo></h1><p>Поем по звездам</p><a class="kn" href="#znaki">Найти свой знак</a></div><div class="bx"></div></div>
+<div id="telo"></div></main><footer id="podval"></footer><script src="dannye.js?v=12"></script><script src="nebo.js?v=12"></script><script src="obshee.js?v=12"></script>
+<script>
+// Созвездие Льва, вместо звезд фотографии клуба. Чем ярче звезда, тем крупнее снимок
+const a=SOZ.lev,FT=['p39','p137','p53','p80','p73','p1','p114','p96','p126','p102'],po=a.s.map((p,i)=>[i,p[2]]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+document.querySelector('.bx').innerHTML=`<svg viewBox="0 0 ${a.w} ${a.h}" aria-hidden="true">${a.l.map(l=>`<path pathLength="1" d="M${l.map(i=>a.s[i][0]+' '+a.s[i][1]).join('L')}"/>`).join('')}</svg>`+a.s.map((p,i)=>{const n=po.indexOf(i),r=[21,17,16,14,10,12,9,9,8][n];return `<button data-f="${FT[n]}" style="left:${p[0]/a.w*100}%;top:${p[1]/a.h*100}%;width:calc(${r}cqw*var(--m))" aria-label="Открыть фото"><img src="img/${FT[n]}.webp" alt=""></button>`}).join('');
+</script></body></html>

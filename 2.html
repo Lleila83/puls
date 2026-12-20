@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Пульс, астрокараоке, макет 2</title><link rel="icon" href="img/lev.webp">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="obshee.css?v=12">
+<style>
+:root{--fon:#080607;--t:#f4ebda;--a:#ffb52e;--a2:#ffcb66;--na:#1b1002;--lin:#5a5236;--pole:#15120c;--sh:dark;--osh:#ff9c8a;--z:#ffb52e;--kr:#8b805c;--a1:#21356b;--a2f:#4c4827;--a3f:#34154f;--a4f:#5a2113;--at:#f4ebda}
+#telo #znaki,#telo #kviz,#telo #zal{background:#1d1b0d}
+.ek{position:relative;height:calc(100svh - 128px);min-height:560px;max-height:900px;display:flex;justify-content:flex-end;overflow:hidden}
+.ft{position:relative;height:100%;aspect-ratio:4/3;flex:none}
+.ft>img{width:100%;height:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}
+.tv{position:absolute;left:0;top:0;transform-origin:0 0;width:900px;height:640px;background:radial-gradient(circle at 60% 45%,#2c3f7c,#0d1230 78%);overflow:hidden}
+.tv.m{width:360px;height:260px}
+.tv img{position:absolute;left:12%;top:5%;width:76%;height:72%;object-fit:contain}
+.tv p{position:absolute;bottom:5%;left:4%;right:4%;text-align:center;font:400 62px/1 'Oranienbaum',serif;color:#fff}
+.tv.m p{font-size:30px}
+.tx{position:absolute;left:4.4vw;top:50%;transform:translateY(-50%);width:min(34vw,520px);z-index:2}
+.tx h1{width:min(58%,36svh);color:#fff1cf}
+.tx>p{font:400 clamp(26px,2.4vw,38px)/1.12 'Oranienbaum',serif;margin:8px 0 18px}
+.vy{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:22px}
+.vy button{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:3px;background:rgba(40,36,18,.82);min-width:0;box-shadow:inset 0 -4px var(--c)}
+.vy img{position:absolute;left:6%;top:6%;width:88%;height:80%;object-fit:contain}
+.vy button:hover{background:#4c4827}.vy button[aria-pressed=true]{background:#5a552e;outline:2px solid var(--a)}
+@media(max-width:860px){.ek{height:auto;max-height:none;min-height:0;display:block}.ft{height:auto;width:100%;margin-bottom:-17vw}.ft>img{-webkit-mask:linear-gradient(#000 62%,transparent 92%);mask:linear-gradient(#000 62%,transparent 92%)}.tx{position:relative;left:0;top:0;transform:none;width:auto;padding:0 20px}.tx h1{width:46%}.tx>p{font-size:25px;margin:2px 0 14px}.vy{margin-bottom:18px}.tx .kn{display:block;width:100%}}
+@media(min-width:600px) and (max-width:860px){.vy{grid-template-columns:repeat(12,1fr)}.tx h1{width:34%}.tx>p{font-size:32px}}
+</style></head><body data-v="2"><header id="shapka"></header><main><div class="ek"><div class="ft"><img src="img/zal.webp" width="1280" height="960" alt="Зал клуба с экранами"><div class="tv b"></div><div class="tv m"></div></div><div class="tx"><h1 data-slovo></h1><p>Поем по звездам. Выберите знак, и он появится на экране</p><div class="vy"></div><button class="kn" id="st" data-bron="">Забронировать стол</button></div></div>
+<div id="telo"></div></main><footer id="podval"></footer><script src="dannye.js?v=12"></script><script src="nebo.js?v=12"></script><script src="obshee.js?v=12"></script>
+<script>
+// Картинка ложится точно в рамку телевизора
+const UG={b:[[866,261],[1279,168],[1279,546],[872,519]],m:[[435,381],[524,371],[525,496],[435,491]]};
+function mat(w,h,q){const s=[[0,0],[w,0],[w,h],[0,h]],A=[];s.forEach(([x,y],i)=>{const[u,v]=q[i];A.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v])});
+ for(let c=0;c<8;c++){let p=c;for(let r=c;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];for(let r=0;r<8;r++)if(r!==c){const k=A[r][c]/A[c][c];for(let j=c;j<9;j++)A[r][j]-=k*A[c][j]}}
+ const m=A.map((r,i)=>r[8]/r[i]);return `matrix3d(${m[0]},${m[3]},0,${m[6]},${m[1]},${m[4]},0,${m[7]},0,0,1,0,${m[2]},${m[5]},0,1)`}
+const ft=document.querySelector('.ft'),raz=()=>{const k=ft.clientWidth/1280;for(const n of ['b','m']){const t=document.querySelector('.tv.'+n);t.style.transform=mat(t.offsetWidth,t.offsetHeight,UG[n].map(p=>[p[0]*k,p[1]*k]))}};
+const vy=document.querySelector('.vy');vy.innerHTML=Z.map(z=>`<button data-e="${z.k}" aria-label="${z.n}" style="--c:${z.c}"><img src="img/${z.k}.webp" alt=""></button>`).join('');
+function vyb(k){const z=Z.find(x=>x.k===k);document.querySelectorAll('.tv').forEach(t=>t.innerHTML=`<img src="img/${k}.webp" alt=""><p>${z.n}${t.classList.contains('b')?', ваш выход':''}</p>`);[...vy.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===k));document.getElementById('st').dataset.bron=k}
+vy.onclick=e=>{const b=e.target.closest('button');if(b)vyb(b.dataset.e)};vyb('skorpion');raz();new ResizeObserver(raz).observe(ft);
+</script></body></html>

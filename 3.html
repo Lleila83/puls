@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Пульс, астрокараоке, макет 3</title><link rel="icon" href="img/lev.webp">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="obshee.css?v=12">
+<style>
+:root{--fon:#ebe5d6;--t:#2a2016;--a:#b4223f;--a2:#d03554;--na:#fff;--lin:#8d8068;--pole:#f7f3ea;--sh:light;--osh:#a3142f;--z:#b4223f;--kr:#8d8068;--a1:#d9cfae;--a2f:#c9d3cd;--a3f:#d8dfe2;--a4f:#e6cdbf;--at:#2a2016}
+.ek{position:relative;margin:0 2vw;height:53vw;background:radial-gradient(ellipse at 50% 45%,#f3f0e6,#ebe5d6 72%)}
+/* Рамка с вырезанными уголками, как на карточках с прогнозом у входа */
+.ek::before,.ek::after{content:"";position:absolute;pointer-events:none;inset:0;--r:2.6vw;border:3px solid var(--t);-webkit-mask:radial-gradient(circle at 0 0,transparent var(--r),#000 calc(var(--r) + 1px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent var(--r),#000 calc(var(--r) + 1px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent var(--r),#000 calc(var(--r) + 1px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent var(--r),#000 calc(var(--r) + 1px)) 100% 100%/51% 51% no-repeat}
+.ek::after{inset:0;border:0;-webkit-mask:none;background:radial-gradient(circle at 0 0,transparent calc(2.6vw - 1.5px),var(--t) calc(2.6vw - 1px) calc(2.6vw + 1.5px),transparent calc(2.6vw + 2px)) 0 0/3vw 3vw no-repeat,radial-gradient(circle at 100% 0,transparent calc(2.6vw - 1.5px),var(--t) calc(2.6vw - 1px) calc(2.6vw + 1.5px),transparent calc(2.6vw + 2px)) 100% 0/3vw 3vw no-repeat,radial-gradient(circle at 0 100%,transparent calc(2.6vw - 1.5px),var(--t) calc(2.6vw - 1px) calc(2.6vw + 1.5px),transparent calc(2.6vw + 2px)) 0 100%/3vw 3vw no-repeat,radial-gradient(circle at 100% 100%,transparent calc(2.6vw - 1.5px),var(--t) calc(2.6vw - 1px) calc(2.6vw + 1.5px),transparent calc(2.6vw + 2px)) 100% 100%/3vw 3vw no-repeat}
+.ek button.f{position:absolute;padding:0;background:none;border:0;z-index:1}
+.ek button.f img{width:100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ek button.f:hover img{transform:scale(1.06)}
+.ek button.f span{display:block;font:400 1.35vw/1 'Oranienbaum',serif;margin-top:.5vw;text-align:center}
+.ce{--L:33vw;position:absolute;left:33.6%;top:9.8vw;width:var(--L)}
+.ce p{position:absolute;left:43%;top:calc(var(--L)*.47);font:400 calc(var(--L)*.078)/1.1 'Oranienbaum',serif;white-space:nowrap}
+.ce .kn{position:absolute;left:43%;top:calc(var(--L)*.585);white-space:nowrap}
+@media(max-width:860px){.ek{height:auto;margin:0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;padding:26px 18px;align-items:end}.ek button.f{position:static;width:auto!important}.ek button.f img{height:92px;width:100%;object-fit:contain}.ek button.f span{font-size:17px;margin-top:6px}.ce{--L:calc(100vw - 76px);position:relative;left:0;top:0;grid-column:1/-1;height:calc(var(--L)*.66 + 58px)}.ce .kn{left:0;right:0;top:calc(var(--L)*.66)}.ek button.f:nth-of-type(n+7){order:1}}
+@media(min-width:600px) and (max-width:860px){.ek{grid-template-columns:repeat(6,1fr)}.ek button.f img{height:120px}}
+</style></head><body data-v="3"><header id="shapka"></header><main><div class="ek" id="nebo"></div>
+<div id="telo"></div></main><footer id="podval"></footer><script src="dannye.js?v=12"></script>
+<script>
+const M={telec:[4,7,18],lev:[25,5,10],rak:[37.5,4.5,7.6],deva:[51.5,4.5,16.5],vesy:[72,7,11.5],skorpion:[86,9,9.5],oven:[4,41,16],strelec:[77.5,55,16.5],ryby:[4,70,17],vodoley:[25,66,12],kozerog:[41,73,15.5],bliznecy:[62,66,12]},
+K=Object.keys(M).map(k=>{const z=Z.find(x=>x.k===k),m=M[k];return `<button class="f" data-z="${k}" style="left:${m[0]}%;top:${m[1]}%;width:${m[2]}%"><img src="img/${k}.webp" width="${z.w}" height="${z.h}" alt=""><span>${z.n}</span></button>`});
+document.getElementById('nebo').innerHTML=K.slice(0,6).join('')+'<div class="ce"><h1 data-slovo></h1><p>Поем по звездам</p><a class="kn" href="#bron">Забронировать стол</a></div>'+K.slice(6).join('');
+</script><script src="nebo.js?v=12"></script><script src="obshee.js?v=12"></script></body></html>
