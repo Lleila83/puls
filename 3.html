@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Пульс, караоке-бар в центре Москвы</title><link rel="icon" href="img/lev.webp">
-<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="obshee.css?v=16">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="obshee.css?v=18">
 <style>
 :root{--fon:#1d0b36;--t:#f5ecdc;--a:#ff4f9a;--a2:#ff7db4;--na:#25082f;--lin:#6d5590;--pole:#2a1249;--sh:dark;--osh:#ffb08a;--z:#ff4f9a;--kr:#9d85bd;--kz:#ff7db4}
 #telo #vecher,#telo #nelzya{background:#10051f}#telo #kuhnya,#telo #kviz{background:#2a1249}
@@ -18,10 +18,10 @@
 @media(max-width:860px){.ek{height:auto;margin:0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;padding:26px 18px;align-items:end}.ek button.f{position:static;width:auto!important}.ek button.f img{height:92px;width:100%;object-fit:contain}.ek button.f span{font-size:17px;margin-top:6px}.ce{position:relative;left:0;width:auto;top:0;bottom:0;grid-column:1/-1;margin:0 -15px;padding:0 15px;order:-2}.ce .lo{width:44%}.ce .gl{font-size:37px;margin-top:52vw}.ce .kns{width:100%}.ce .kn{width:100%}.du{left:0;right:0;width:auto;top:90px;bottom:auto;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.ek button.f{order:1}}
 @media(min-width:600px) and (max-width:860px){.ek{grid-template-columns:repeat(6,1fr)}.ek button.f img{height:120px}}
 </style></head><body data-v="3"><header id="shapka"></header><main><div class="ek"><div class="du"><img src="img/p80.webp" width="1500" height="1000" alt="Двое поют в один микрофон"></div><div id="nebo"></div></div>
-<div id="telo"></div></main><footer id="podval"></footer><script src="dannye.js?v=16"></script>
+<div id="telo"></div></main><footer id="podval"></footer><script src="dannye.js?v=18"></script>
 <script>
 // Знаки по краям рамки, по шесть с каждой стороны, середина остается логотипу и заголовку
 const X=[.8,13.2,74.4,86.8],K=Z.map((z,i)=>{const j=i%6,cw=12.4,w=Math.min(cw-1.2,14.2*z.w/z.h),ih=w*z.h/z.w/.552,t=3.5+(j>>1)*31.5+(30-ih-3.6)/2,l=X[(i<6?0:2)+j%2]+(cw-w)/2;
  return `<button class="f" data-z="${z.k}" style="left:${l.toFixed(2)}%;top:${t.toFixed(2)}%;width:${w.toFixed(2)}%"><img src="img/${z.k}.webp" width="${z.w}" height="${z.h}" alt=""><span>${z.n}</span></button>`});
 document.getElementById('nebo').innerHTML=K.slice(0,6).join('')+'<div class="ce"><div class="lo" data-slovo></div><h1 class="gl">Караоке-бар, где поют по звездам</h1><p class="pod">47 000 песен, кухня и бар до 9 утра. На входе вы получаете браслет своего знака и астропрогноз на месяц</p><div class="kns"><a class="kn" href="#bron">Забронировать стол</a><a class="kn k2" href="#smysl">Что такое астрокараоке</a></div></div>'+K.slice(6).join('');
-</script><script src="nebo.js?v=16"></script><script src="obshee.js?v=16"></script></body></html>
+</script><script src="nebo.js?v=18"></script><script src="obshee.js?v=18"></script></body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Пульс, караоке-бар в центре Москвы</title><link rel="icon" href="img/lev.webp">
+<meta property="og:type" content="website"><meta property="og:title" content="Пульс, караоке-бар в центре Москвы"><meta property="og:description" content="Макет сайта астрокараоке на Большой Полянке"><meta property="og:image" content="https://lleila83.github.io/puls/img/obl/ssylka.jpg"><meta property="og:url" content="https://lleila83.github.io/puls/sayt.html">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="obshee.css?v=18">
+<style>
+:root{--fon:#070506;--t:#f6ead2;--a:#ffb52e;--a2:#ffcb66;--na:#1b1002;--lin:#6a5733;--pole:#14100b;--sh:dark;--osh:#ff9c8a;--z:#ffb52e;--kr:#8b7a55;--a1:#3a3720;--a2f:#3d1030;--a3f:#10283a;--a4f:#4a1d12;--at:#f6ead2}
+.ek{position:relative;margin-top:-84px}
+.ek>div>svg{width:100%;height:auto}
+.tx{position:absolute;left:43.2%;top:43.5%;width:27%}.tx .gl{font-size:clamp(34px,3.5vw,64px)}.tx .kns{flex-direction:column;align-items:flex-start}
+#telo #vecher{background:radial-gradient(ellipse at 70% 0,#43124a,#1a0a22 60%,var(--fon))}#telo #kuhnya{background:#14100b}
+.tel{display:none}
+.lg{fill:#fff1cf;filter:drop-shadow(0 0 10px rgba(255,170,50,.45))}
+.lin{fill:none;stroke:#ffe6ac;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 3px #ffb32e) drop-shadow(0 0 12px #ff9d1a);stroke-dasharray:1;animation:ris 3.4s .3s cubic-bezier(.5,0,.2,1) backwards}
+@keyframes ris{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.sk{animation:svet 2s 1.6s backwards}@keyframes svet{from{opacity:0}}
+@media(max-width:700px){.ek{margin-top:0}.ek .pk{display:none}.ek .tel{display:block}.tx{position:static;width:auto;padding:0 20px}.tx .gl{font-size:40px}.tx .kns{align-items:stretch}}
+</style></head><body data-v="1" data-odin><header id="shapka"></header><main><div class="ek"><div id="sc"></div><div class="tx"><h1 class="gl">Караоке-бар, где поют по звездам</h1><p class="pod">47 000 песен, кухня и бар до 9 утра. На входе вы получаете браслет своего знака и астропрогноз на месяц</p><div class="kns"><a class="kn" href="#bron">Забронировать стол</a><a class="kn k2" href="#smysl">Что такое астрокараоке</a></div></div></div>
+<div id="telo"></div></main><footer id="podval"></footer><script src="dannye.js?v=18"></script><script src="nebo.js?v=18"></script><script src="obshee.js?v=18"></script>
+<script>
+// Неоновое колесо знаков из зала, линия выходит из стрелки Скорпиона, проходит через логотип и уходит в созвездие
+const sc=(kl,W,H,ko,lg,s,do_,posle,sw)=>{const [x,y,w]=ko,k=lg[2]/LOGO.w,Sw=s[2]*.6667,
+ pt=LINIA.map(p=>[s[0]+p[0]*Sw,s[1]+p[1]*s[2]].map(v=>v.toFixed(1))),v=[lg[0]+179*k,lg[1]].map(Math.round),n=[lg[0]+200.5*k,lg[1]+321*k].map(Math.round),sp=lg[3]?[n,v]:[v,n],
+ kt=p=>[x+p[0]*w/1000,y+p[1]*w/1000].map(Math.round),put=[kt([752,318]),kt([824,266]),...do_];
+ return `<svg class="${kl}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><image href="img/kolco.webp" x="${x}" y="${y}" width="${w}" height="${w}"/><image class="sk" href="img/skorpion.webp" x="${s[0]}" y="${s[1]}" width="${Sw}" height="${s[2]}"/><path class="lg" fill-rule="evenodd" transform="translate(${lg[0]} ${lg[1]}) scale(${k})" d="${LOGO.d}"/><path class="lin" style="stroke-width:${sw}" pathLength="1" d="M${[...put,...sp,...posle,...pt].join('L')}"/><g fill="#fff6dd">${pt.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${sw*(i===5?2.1:1.2)}"/>`).join('')}</g></svg>`};
+document.getElementById('sc').innerHTML=sc('pk',1600,900,[-55,105,780],[690,104,420],[1110,118,740],[[618,168],[676,142]],[[905,330],[1100,352]],4.5)+sc('tel',780,900,[0,390,560],[40,16,440,1],[490,40,380],[[478,470],[380,420],[282,337]],[[520,44]],6);
+</script></body></html>
