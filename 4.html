@@ -1,32 +1,33 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Пульс, астрокараоке, макет 4</title><link rel="icon" href="img/znachok.svg">
-<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="obshee.css?v=12">
+<title>Пульс, караоке-бар в центре Москвы</title><link rel="icon" href="img/znachok.svg">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="obshee.css?v=16">
 <style>
-:root{--fon:#08060c;--t:#f3f0f8;--a:#f3f0f8;--a2:#fff;--na:#140c1e;--lin:#54496a;--pole:#14101c;--sh:dark;--osh:#ff9c9c;--z:#ff3f7f;--kr:#7c7092;--gz:#ff4d8d}
+:root{--fon:#08060c;--t:#f3f0f8;--a:#f3f0f8;--a2:#fff;--na:#140c1e;--lin:#54496a;--pole:#14101c;--sh:dark;--osh:#ff9c9c;--z:#ff3f7f;--kr:#7c7092;--gz:#ff4d8d;--kz:#ff6fa5}
+#telo #vecher{background:radial-gradient(ellipse at 80% 0,#4a1140,#170a1e 60%,var(--fon))}#telo #kuhnya,#telo #kviz{background:#14101c}
 .ek{position:relative;height:calc(100svh - 44px);min-height:620px;max-height:1000px;margin-top:-82px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .kd,.kd img,.ek::after{position:absolute;inset:0;width:100%;height:100%}
 .kd img{object-fit:cover;animation:vh .7s}@keyframes vh{from{opacity:0}}
 .ek::after{content:"";background:linear-gradient(rgba(8,6,12,.72),transparent 22%,transparent 55%,rgba(8,6,12,.94) 92%),linear-gradient(90deg,rgba(8,6,12,.82),rgba(8,6,12,.3) 55%,transparent 80%)}
-.nb{position:absolute;z-index:1;right:5vw;top:15%;width:50vw;height:56%}
+.nb{position:absolute;z-index:1;right:4vw;top:13%;width:40vw;height:52%}.im{position:absolute;z-index:2;right:4.4vw;bottom:148px;text-align:right}.im h2{font-size:clamp(40px,4.4vw,72px)}.im p{margin-top:4px;font-size:18px}
 .nb .sz{width:100%;height:100%;stroke-width:2.4;color:#fff;filter:drop-shadow(0 1px 6px rgba(0,0,0,.6))}.nb .sz path{vector-effect:none;stroke-width:.42;stroke-dasharray:1;animation:ris 1.5s cubic-bezier(.5,0,.2,1)}@keyframes ris{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.tx{position:relative;z-index:2;padding:0 4.4vw 3.4vh;width:min(48vw,760px)}
-.tx h1{width:min(250px,30svh)}.tx h2{font-size:clamp(64px,8.6vw,132px);line-height:.95;margin-top:.1em}.tx p{font-size:clamp(18px,1.5vw,22px);margin:10px 0 22px}
+.tx{position:relative;z-index:2;padding:0 4.4vw 4vh;width:min(50vw,800px)}
+.tx .lo{width:min(230px,28svh)}.tx .gl{font-size:clamp(42px,min(4.7vw,8.6svh),80px);margin-top:.16em}.k2{background:rgba(8,6,12,.5)}
 .li{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,1fr);padding:0 3.6vw 18px}
 .li button{border:0;border-top:3px solid transparent;background:none;padding:10px 4px 6px;min-width:0;font-size:15px;opacity:.78}.li .sz{width:100%;height:50px;margin-bottom:8px;stroke-width:1.3}
 .li button:hover{opacity:1}.li button[aria-pressed=true]{opacity:1;border-color:var(--gz)}
-@media(max-width:860px){.ek{height:auto;min-height:calc(100svh - 44px);max-height:none;margin-top:-72px;padding-top:80px}.nb{left:16%;right:8%;width:auto;top:13%;height:34%}.tx{width:auto;padding:0 20px 16px}.tx h1{width:150px}.tx .kn{display:block}.tx p{margin:6px 0 16px}.tx h2{font-size:64px}.li{display:flex;overflow-x:auto;padding:0 12px 12px;scrollbar-width:none}.li button{flex:0 0 84px}.ek::after{background:linear-gradient(rgba(8,6,12,.7),transparent 20%,transparent 45%,rgba(8,6,12,.95) 78%)}}
-</style></head><body data-v="4" data-linii><header id="shapka"></header><main><div class="ek"><div class="kd"></div><div class="nb"></div><div class="tx"><h1 data-slovo></h1><h2 id="im"></h2><p id="da"></p><button class="kn" id="st" data-bron="">Забронировать стол</button></div><div class="li"></div></div>
-<div id="telo"></div></main><footer id="podval"></footer><script src="dannye.js?v=12"></script><script src="nebo.js?v=12"></script><script src="obshee.js?v=12"></script>
+@media(max-width:860px){.ek{height:auto;min-height:calc(100svh - 44px);max-height:none;margin-top:-72px;padding-top:80px}.nb{left:24%;right:6%;width:auto;top:76px;height:21%}.im{right:20px;bottom:auto;top:calc(80px + 21%)}.im h2{font-size:34px}.im p{font-size:15px;margin:0}.tx{width:auto;padding:0 20px 14px}.tx .lo{width:120px}.tx .kn{width:100%}.tx .gl{font-size:39px}.tx .pod{margin:8px 0 14px;font-size:16px}.li{display:flex;overflow-x:auto;padding:0 12px 12px;scrollbar-width:none}.li button{flex:0 0 84px}.ek::after{background:linear-gradient(rgba(8,6,12,.7),transparent 16%,transparent 27%,rgba(8,6,12,.9) 45%,rgba(8,6,12,.95))}}
+</style></head><body data-v="4" data-linii><header id="shapka"></header><main><div class="ek"><div class="kd"></div><div class="nb"></div><div class="tx"><div class="lo" data-slovo></div><h1 class="gl">Караоке-бар, где поют по звездам</h1><p class="pod">47 000 песен, кухня и бар до 9 утра. На входе вы получаете браслет своего знака и астропрогноз на месяц</p><div class="kns"><button class="kn" id="st" data-bron="">Забронировать стол</button><a class="kn k2" href="#smysl">Что такое астрокараоке</a></div></div><div class="im"><h2 id="im"></h2><p id="da"></p></div><div class="li"></div></div>
+<div id="telo"></div></main><footer id="podval"></footer><script src="dannye.js?v=16"></script><script src="nebo.js?v=16"></script><script src="obshee.js?v=16"></script>
 <script>
 // У каждого созвездия свой кадр из клуба. Первым открывается знак, чей сейчас сезон
-const KD={oven:['p114','50% 30%'],telec:['p96','50% 60%'],bliznecy:['p133','50% 50%'],rak:['p5','50% 50%'],lev:['p126','50% 35%'],deva:['p112','50% 30%'],vesy:['p44','50% 40%'],skorpion:['p73','50% 45%'],strelec:['p62','50% 25%'],kozerog:['p137','50% 32%'],vodoley:['p26','50% 62%'],ryby:['p136','50% 50%']},
-// На телефоне созвездие стоит по центру, поэтому там кадры без крупных лиц
-TEL={oven:['p53','50% 50%'],lev:['f-divany','45% 50%'],deva:['p21','50% 50%'],strelec:['p139','50% 50%'],ryby:['p47','50% 50%']},
+const KD={oven:['p114','50% 30%'],telec:['p118','50% 60%'],bliznecy:['p80','50% 40%'],rak:['p107','50% 44%'],lev:['p126','50% 35%'],deva:['p112','50% 30%'],vesy:['p94','50% 50%'],skorpion:['p92','50% 40%'],strelec:['p62','50% 25%'],kozerog:['p137','50% 32%'],vodoley:['p121','50% 50%'],ryby:['p136','50% 50%']},
+// На телефоне кадры вертикальные, лица ниже созвездия
+TEL={oven:['p53','50% 50%'],telec:['p146','50% 50%'],rak:['p107','50% 50%'],lev:['p29','40% 50%'],deva:['p39','50% 50%'],vesy:['p134','50% 50%'],skorpion:['p92','50% 50%'],strelec:['p61','50% 50%'],vodoley:['p32','60% 50%']},
 Q=s=>document.querySelector(s),MS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],nd=s=>{const[d,m]=s.split(' ');return MS.indexOf(m)*100+ +d},
 seg=()=>{const t=new Date,n=t.getMonth()*100+t.getDate();return Z.find(z=>{const a=nd(z.s),b=nd(z.po);return a<b?n>=a&&n<=b:n>=a||n<=b}).k};
 Q('.li').innerHTML=Z.map(z=>`<button data-e="${z.k}">${soz(z.k,1.5)}${z.n}</button>`).join('');
 function vyb(k,kl){const z=Z.find(x=>x.k===k),i=new Image,kd1=matchMedia('(max-width:860px)').matches&&TEL[k]||KD[k];i.alt='';i.src=`img/${kd1[0]}.webp`;i.style.objectPosition=kd1[1];const kd=Q('.kd');kd.append(i);setTimeout(()=>{while(kd.children.length>1)kd.firstChild.remove()},800);
- Q('.nb').innerHTML=soz(k,.55);Q('#im').textContent=z.n;Q('#da').innerHTML=`Поем по звездам<br>${z.s} по ${z.po}`;Q('#st').dataset.bron=k;document.querySelectorAll('.li button').forEach(b=>{const o=b.dataset.e===k;b.setAttribute('aria-pressed',o);if(o)Q('.li').scrollTo({left:b.offsetLeft-150,behavior:kl?'smooth':'auto'})})}
+ Q('.nb').innerHTML=soz(k,.55);Q('#im').textContent=z.n;Q('#da').textContent=`${z.s} по ${z.po}`;Q('#st').dataset.bron=k;document.querySelectorAll('.li button').forEach(b=>{const o=b.dataset.e===k;b.setAttribute('aria-pressed',o);if(o)Q('.li').scrollTo({left:b.offsetLeft-150,behavior:kl?'smooth':'auto'})})}
 Q('.li').onclick=e=>{const b=e.target.closest('button');if(b)vyb(b.dataset.e,1)};vyb(seg());
 </script></body></html>

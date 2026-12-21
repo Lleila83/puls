@@ -1,29 +1,31 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Пульс, астрокараоке, макет 2</title><link rel="icon" href="img/lev.webp">
-<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="obshee.css?v=12">
+<title>Пульс, караоке-бар в центре Москвы</title><link rel="icon" href="img/lev.webp">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="obshee.css?v=16">
 <style>
 :root{--fon:#080607;--t:#f4ebda;--a:#ffb52e;--a2:#ffcb66;--na:#1b1002;--lin:#5a5236;--pole:#15120c;--sh:dark;--osh:#ff9c8a;--z:#ffb52e;--kr:#8b805c;--a1:#21356b;--a2f:#4c4827;--a3f:#34154f;--a4f:#5a2113;--at:#f4ebda}
-#telo #znaki,#telo #kviz,#telo #zal{background:#1d1b0d}
+#telo #znaki,#telo #kviz,#telo #kuhnya{background:#1d1b0d}#telo #vecher{background:radial-gradient(ellipse at 20% 0,#4b1550,#1c0a24 62%,var(--fon))}
 .ek{position:relative;height:calc(100svh - 128px);min-height:560px;max-height:900px;display:flex;justify-content:flex-end;overflow:hidden}
 .ft{position:relative;height:100%;aspect-ratio:4/3;flex:none}
-.ft>img{width:100%;height:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}
+.ft>img:first-child{width:100%;height:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}
 .tv{position:absolute;left:0;top:0;transform-origin:0 0;width:900px;height:640px;background:radial-gradient(circle at 60% 45%,#2c3f7c,#0d1230 78%);overflow:hidden}
 .tv.m{width:360px;height:260px}
-.tv img{position:absolute;left:12%;top:5%;width:76%;height:72%;object-fit:contain}
-.tv p{position:absolute;bottom:5%;left:4%;right:4%;text-align:center;font:400 62px/1 'Oranienbaum',serif;color:#fff}
-.tv.m p{font-size:30px}
+.tv img{position:absolute;left:14%;top:4%;width:72%;height:60%;object-fit:contain}
+.tv p{position:absolute;bottom:16%;left:2%;right:2%;text-align:center;font:600 64px/1 'Golos Text',sans-serif;color:#fff}.tv small{position:absolute;bottom:5%;left:2%;right:2%;text-align:center;font:400 34px/1 'Golos Text',sans-serif;color:#cdd6ff}
+.tv p span{background:linear-gradient(90deg,#ffd23f 50%,#fff 50%) 40% 0/200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:poet 4.5s linear infinite}@keyframes poet{0%{background-position:100% 0}80%,100%{background-position:0 0}}
+.tv.m p{font-size:36px;bottom:10%}.tv.m small{display:none}
+.sv,.sv::after{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;background:conic-gradient(from 148deg at 34% -6%,transparent 0 4deg,rgba(214,40,180,.5) 13deg,transparent 24deg 40deg,rgba(90,60,255,.5) 50deg,transparent 62deg),radial-gradient(ellipse at 30% 104%,rgba(206,30,150,.5),transparent 52%),radial-gradient(ellipse at 96% 92%,rgba(90,50,255,.42),transparent 46%)}
+.mk{position:absolute;left:47%;top:44%;height:88%;width:auto;max-width:none;filter:drop-shadow(0 0 34px rgba(0,0,0,.75)) brightness(1.25)}
 .tx{position:absolute;left:4.4vw;top:50%;transform:translateY(-50%);width:min(34vw,520px);z-index:2}
-.tx h1{width:min(58%,36svh);color:#fff1cf}
-.tx>p{font:400 clamp(26px,2.4vw,38px)/1.12 'Oranienbaum',serif;margin:8px 0 18px}
+.tx .lo{width:min(38%,23svh);color:#fff1cf}.tx .gl{font-size:clamp(34px,min(3.4vw,6.4svh),60px)}.tx .pod{margin:10px 0 16px}
 .vy{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:22px}
 .vy button{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:3px;background:rgba(40,36,18,.82);min-width:0;box-shadow:inset 0 -4px var(--c)}
 .vy img{position:absolute;left:6%;top:6%;width:88%;height:80%;object-fit:contain}
 .vy button:hover{background:#4c4827}.vy button[aria-pressed=true]{background:#5a552e;outline:2px solid var(--a)}
-@media(max-width:860px){.ek{height:auto;max-height:none;min-height:0;display:block}.ft{height:auto;width:100%;margin-bottom:-17vw}.ft>img{-webkit-mask:linear-gradient(#000 62%,transparent 92%);mask:linear-gradient(#000 62%,transparent 92%)}.tx{position:relative;left:0;top:0;transform:none;width:auto;padding:0 20px}.tx h1{width:46%}.tx>p{font-size:25px;margin:2px 0 14px}.vy{margin-bottom:18px}.tx .kn{display:block;width:100%}}
-@media(min-width:600px) and (max-width:860px){.vy{grid-template-columns:repeat(12,1fr)}.tx h1{width:34%}.tx>p{font-size:32px}}
-</style></head><body data-v="2"><header id="shapka"></header><main><div class="ek"><div class="ft"><img src="img/zal.webp" width="1280" height="960" alt="Зал клуба с экранами"><div class="tv b"></div><div class="tv m"></div></div><div class="tx"><h1 data-slovo></h1><p>Поем по звездам. Выберите знак, и он появится на экране</p><div class="vy"></div><button class="kn" id="st" data-bron="">Забронировать стол</button></div></div>
-<div id="telo"></div></main><footer id="podval"></footer><script src="dannye.js?v=12"></script><script src="nebo.js?v=12"></script><script src="obshee.js?v=12"></script>
+@media(max-width:860px){.ek{height:auto;max-height:none;min-height:0;display:block}.ft{height:auto;width:100%;margin-bottom:-17vw}.ft>img:first-child{-webkit-mask:linear-gradient(#000 62%,transparent 92%);mask:linear-gradient(#000 62%,transparent 92%)}.tx{position:relative;left:0;top:0;transform:none;width:auto;padding:0 20px}.tx .lo{display:none}.tx .gl{font-size:38px}.vy{margin-bottom:18px}.tx .kn{width:100%}.mk{left:46%;top:24%;height:66%;-webkit-mask:linear-gradient(#000 45%,transparent 72%);mask:linear-gradient(#000 45%,transparent 72%)}}
+@media(min-width:600px) and (max-width:860px){.vy{grid-template-columns:repeat(12,1fr)}}
+</style></head><body data-v="2"><header id="shapka"></header><main><div class="ek"><div class="ft"><img src="img/zal.webp" width="1280" height="960" alt="Зал клуба с экранами"><div class="tv b"></div><div class="tv m"></div><div class="sv"></div><img class="mk" src="img/mikrofon.webp" width="538" height="1100" alt=""></div><div class="tx"><div class="lo" data-slovo></div><h1 class="gl">Караоке-бар, где поют по звездам</h1><p class="pod">47 000 песен, кухня и бар до 9 утра. Выберите свой знак, и на экране появится песня для вас</p><div class="vy"></div><div class="kns"><button class="kn" id="st" data-bron="">Забронировать стол</button><a class="kn k2" href="#smysl">Что такое астрокараоке</a></div></div></div>
+<div id="telo"></div></main><footer id="podval"></footer><script src="dannye.js?v=16"></script><script src="nebo.js?v=16"></script><script src="obshee.js?v=16"></script>
 <script>
 // Картинка ложится точно в рамку телевизора
 const UG={b:[[866,261],[1279,168],[1279,546],[872,519]],m:[[435,381],[524,371],[525,496],[435,491]]};
@@ -32,6 +34,6 @@ function mat(w,h,q){const s=[[0,0],[w,0],[w,h],[0,h]],A=[];s.forEach(([x,y],i)=>
  const m=A.map((r,i)=>r[8]/r[i]);return `matrix3d(${m[0]},${m[3]},0,${m[6]},${m[1]},${m[4]},0,${m[7]},0,0,1,0,${m[2]},${m[5]},0,1)`}
 const ft=document.querySelector('.ft'),raz=()=>{const k=ft.clientWidth/1280;for(const n of ['b','m']){const t=document.querySelector('.tv.'+n);t.style.transform=mat(t.offsetWidth,t.offsetHeight,UG[n].map(p=>[p[0]*k,p[1]*k]))}};
 const vy=document.querySelector('.vy');vy.innerHTML=Z.map(z=>`<button data-e="${z.k}" aria-label="${z.n}" style="--c:${z.c}"><img src="img/${z.k}.webp" alt=""></button>`).join('');
-function vyb(k){const z=Z.find(x=>x.k===k);document.querySelectorAll('.tv').forEach(t=>t.innerHTML=`<img src="img/${k}.webp" alt=""><p>${z.n}${t.classList.contains('b')?', ваш выход':''}</p>`);[...vy.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===k));document.getElementById('st').dataset.bron=k}
+function vyb(k){const z=Z.find(x=>x.k===k);document.querySelectorAll('.tv').forEach(t=>t.innerHTML=`<img src="img/${k}.webp" alt=""><p><span>${z.n}${t.classList.contains('b')?', ваш выход':''}</span></p><small>${z.pes}, ${z.kto}</small>`);[...vy.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===k));document.getElementById('st').dataset.bron=k}
 vy.onclick=e=>{const b=e.target.closest('button');if(b)vyb(b.dataset.e)};vyb('skorpion');raz();new ResizeObserver(raz).observe(ft);
 </script></body></html>
