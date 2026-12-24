@@ -32,7 +32,7 @@ h3{font:400 clamp(30px,2.8vw,42px)/1.05 'Oranienbaum',serif}
 .af>div{position:relative;z-index:1;padding:clamp(20px,2.2vw,34px)}
 .af .kn{margin-top:18px}
 .dt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.dt b{font:400 clamp(48px,4vw,60px)/1 'Oranienbaum',serif}
-.a1{grid-row:span 3}.a1 h3{font-size:clamp(36px,3.8vw,58px);margin-bottom:8px}
+.a1{grid-row:span 2}.a1 h3{font-size:clamp(36px,3.8vw,58px);margin-bottom:8px}
 .a2,.a3,.a4{align-items:center}
 .a2>div,.a3>div,.a4>div{max-width:64%}
 .kv{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center}
